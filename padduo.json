@@ -5,7 +5,7 @@
   {
    "id": "com.padduo.jinsb",
    "name": "padduo",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Duy Tran (original), jinsb port",
    "description": "Some iPad features. Experimental: it may respring your phone.",
    "section": "Multitasking",
@@ -18,10 +18,10 @@
      "default": true
     },
     {
-     "key": "limit",
-     "title": "Up to 5 apps on stage",
+     "key": "stage",
+     "title": "Stage Manager (risky)",
      "kind": "switch",
-     "default": true
+     "default": false
     },
     {
      "key": "dock",
@@ -42,7 +42,7 @@
      "default": false
     }
    ],
-   "script": "// padduo: a partial jinsb port of TrollPad by Duy Tran (https://github.com/khanhduytran0/TrollPad).\n// Only the original's plain \"answer this method differently\" hooks are here. Its C function hooks, the\n// iPad-idiom forcing and the in-app keyboard hooks are not.\nlet on = true;\n\n// group = the setting that controls the hook; value = what SpringBoard is told while it is on\nfunction answer(group, cls_, sel, value) {\n  let seen = false;\n  const ok = hook(cls_, sel, (self, orig) => {\n    if (!on || !pref(group)) return orig();\n    if (!seen) { seen = true; log(\"in use:\", cls_, sel); }\n    return value;\n  });\n  log(ok ? \"hooked\" : \"not on this iOS:\", cls_, sel);\n}\n\nanswer(\"multi\", \"SBPlatformController\", \"medusaCapabilities\", 2);\nanswer(\"multi\", \"SBMainWorkspace\", \"isMedusaEnabled\", true);\nanswer(\"multi\", \"SBApplication\", \"isMedusaCapable\", true);\nanswer(\"limit\", \"SBSwitcherChamoisSettings\", \"maximumNumberOfAppsOnStage\", 5);\nanswer(\"dock\", \"+SBFloatingDockController\", \"isFloatingDockSupported\", true);\nanswer(\"grid\", \"SBAppSwitcherSettings\", \"effectiveSwitcherStyle\", 2);\nanswer(\"anim\", \"SBFluidSwitcherViewController\", \"isDevicePad\", true);\n\nonSwitch(state => { on = state; });\n"
+   "script": "// padduo: a partial jinsb port of TrollPad by Duy Tran (https://github.com/khanhduytran0/TrollPad).\n// Only the original's plain \"answer this method differently\" hooks are here. Its C function hooks, the\n// iPad-idiom forcing and the in-app keyboard hooks are not.\nlet on = true;\n\n// group = the setting that controls the hook; value = what SpringBoard is told while it is on\nfunction answer(group, cls_, sel, value) {\n  let seen = false;\n  const ok = hook(cls_, sel, (self, orig) => {\n    if (!on || !pref(group)) return orig();\n    if (!seen) { seen = true; log(\"in use:\", cls_, sel); }\n    return value;\n  });\n  log(ok ? \"hooked\" : \"not on this iOS:\", cls_, sel);\n}\n\n// names confirmed on this phone by the probe tweak\nanswer(\"multi\", \"SBPlatformController\", \"medusaCapabilities\", 2);\nanswer(\"multi\", \"SBPlatformController\", \"isMedusaCapable\", true);\nanswer(\"multi\", \"SBWindowScene\", \"supportsMultitasking\", true);\nanswer(\"multi\", \"SBWindowScene\", \"supportsAdvancedMultitasking\", true);\nanswer(\"stage\", \"SBSwitcherController\", \"isChamoisMultitaskingEnabled\", true);\nanswer(\"dock\", \"+SBFloatingDockController\", \"isFloatingDockSupported\", true);\nanswer(\"grid\", \"SBAppSwitcherSettings\", \"effectiveSwitcherStyle\", 2);\nanswer(\"anim\", \"SBFluidSwitcherViewController\", \"isDevicePad\", true);\n\nonSwitch(state => { on = state; });\n"
   }
  ]
 }
