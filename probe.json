@@ -1,0 +1,15 @@
+{
+ "name": "probe",
+ "description": "Logs method names needed to fix the other tweaks. Changes nothing.",
+ "packages": [
+  {
+   "id": "com.probe.jinsb",
+   "name": "probe",
+   "version": "1.0",
+   "description": "Writes SpringBoard method names to the log. Changes nothing.",
+   "section": "Tools",
+   "prefs": [],
+   "script": "// probe: read-only. Logs the method names on this iOS that the other tweaks could use.\nconst words = /medusa|multitask|chamois|stagemanager|maximumnumberofapps|isdevicepad|switcherstyle|floatingdock.*(present|dismiss)|(present|dismiss).*floatingdock|frontmost|killcontainer|kill.*layout/i;\nconst names = [\"SpringBoard\", \"SBPlatformController\", \"SBMainWorkspace\", \"SBApplication\", \"SBAppSwitcherSettings\",\n  \"SBSwitcherController\", \"SBMainSwitcherControllerCoordinator\", \"SBFluidSwitcherViewController\",\n  \"SBFloatingDockController\", \"SBWindowScene\"];\nfor (const name of names) {\n  try {\n    const c = cls(name);\n    if (!c) { log(\"NO CLASS\", name); continue; }\n    const lines = String(c.call(\"_shortMethodDescription\")).split(\"\\n\").filter(l => words.test(l));\n    log(\"CLASS\", name, lines.length);\n    for (const l of lines.slice(0, 80)) log(name, l.trim().replace(/\\s*\\(0x[0-9a-f]+\\)\\s*$/i, \"\"));\n  } catch (e) { log(\"FAILED\", name, String(e)); }\n}\nlog(\"probe done\");\n"
+  }
+ ]
+}
