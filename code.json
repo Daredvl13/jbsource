@@ -1,0 +1,16 @@
+{
+  "name": "CurvedDuoSB Source",
+  "description": "Top-right curved status bar layout experiment for iPhone Duo in jinsb.",
+  "tweaks": [
+    {
+      "id": "com.justin.curvedduosb",
+      "name": "CurvedDuoSB",
+      "author": "Justin",
+      "version": "0.1.0-alpha",
+      "section": "Status Bar",
+      "description": "Curves the clock around the iPhone Duo top-right corner and stacks Wi-Fi/cellular along the right edge.",
+      "target": "SpringBoard",
+      "script": "tweaks/curved_duo_sb.js"
+    }
+  ]
+}
