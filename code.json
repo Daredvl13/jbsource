@@ -1,0 +1,10 @@
+{
+  "id": "com.daredvl.curvedduosb",
+  "name": "CurvedDuoSB",
+  "author": "daredvl",
+  "version": "1.0.0",
+  "section": "Status Bar",
+  "description": "Standalone curved top-right corner status bar layout for iPhone Duo in jinsb.",
+  "target": "SpringBoard",
+  "inlineScript": "(function(){const C={cornerRadius:54,arcRadius:41,timeAngleDeg:42,topEdgeY:13,batteryOffsetX:94,focusGapX:6,rightEdgeX:15,wifiY:58,cellularY:82};const d2r=d=>d*Math.PI/180;function layout(sb){if(!sb||!sb.width||sb.width<200)return;const px=sb.width-C.cornerRadius,py=C.cornerRadius,r=d2r(C.timeAngleDeg);const targets={time:{x:px+C.arcRadius*Math.cos(r),y:py-C.arcRadius*Math.sin(r),rotationRad:d2r(90-C.timeAngleDeg)},battery:{x:sb.width-C.batteryOffsetX,y:C.topEdgeY,rotationRad:0},focusAnchor:{rightOfGapX:sb.width-C.batteryOffsetX,y:C.topEdgeY,gapX:C.focusGapX},wifi:{x:sb.width-C.rightEdgeX,y:C.wifiY,rotationRad:0},cellular:{x:sb.width-C.rightEdgeX,y:C.cellularY,rotationRad:0}};sb.applyTargets?.(targets);}if(typeof globalThis.jinsbRegisterSpringBoardHook==='function'){globalThis.jinsbRegisterSpringBoardHook({id:'com.daredvl.curvedduosb',onStatusBarLayout:layout});}})();"
+}
