@@ -1,0 +1,12 @@
+{
+  "name": "ssduo",
+  "description": "JinSB source hosting the patched Snip tweak (iPhone Duo clearance + hidden post-save stock screenshot UI).",
+  "packages": [
+    {
+      "id": "com.ting.snip",
+      "name": "Snip (iPhone Duo Patch)",
+      "version": "0.5.0-duo4",
+      "file": "tweaks/Snip/tweak.js"
+    }
+  ]
+}
