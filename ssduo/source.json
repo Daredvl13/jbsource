@@ -1,12 +1,18 @@
 {
-  "name": "ssduo",
-  "description": "JinSB source hosting the patched Snip tweak (iPhone Duo clearance + hidden post-save stock screenshot UI).",
-  "packages": [
-    {
-      "id": "com.ting.snip",
-      "name": "Snip (iPhone Duo Patch)",
-      "version": "0.5.0-duo4",
-      "file": "tweaks/Snip/tweak.js"
-    }
-  ]
+ "name": "ssduo",
+ "icon": "icon.png",
+ "description": "JinSB source hosting the patched Screen Snip package (com.ting.snip) with iPhone Duo clearance and hidden post-save stock screenshot UI.",
+ "packages": [
+  {
+   "id": "com.ting.snip",
+   "name": "Screen Snip (Duo)",
+   "version": "0.6.5-duo4",
+   "author": "ting",
+   "section": "Utilities",
+   "description": "Capture a region, the full screen, or a scrolling page. Overlay Google translations, annotate, pixelate, extract text, save, copy, or share. (iPhone Duo clearance + hidden post-save stock screenshot UI.)",
+   "file": "packages/com.ting.snip-0.6.5-duo4.json",
+   "sha256": "19def776d0b19fb881676bcf7f8741130497c7a4fe885071d984cc9acffe8ce8",
+   "icon": "icons/com.ting.snip.png"
+  }
+ ]
 }
